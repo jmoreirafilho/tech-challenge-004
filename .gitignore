@@ -13,7 +13,11 @@ __pycache__/
 /relatorios/
 /modelos/
 /tmp/
-/output/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/entrega.pdf
+!/output/pdf/relatorio_analise.pdf
 /logs/
 /uploads/
 

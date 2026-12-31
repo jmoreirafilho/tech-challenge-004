@@ -5,7 +5,7 @@
 
 ## Vídeo do Projeto
 
-Link da demonstração a ser informado após a publicação do vídeo.
+> https://youtu.be/2OMKKCPtbOg
 
 ## Repositório GIT
 
@@ -167,7 +167,12 @@ O modelo é pré-treinado: não se alegam métricas de treinamento próprio nem 
 
 ## Entregáveis Acadêmicos
 
-O enunciado exige vídeo de **até 10 minutos**, código publicado e **um PDF com os dois links**; dispensa relatório técnico PDF e slides. O PDF de submissão deve ser preparado separadamente, com os links do repositório e do vídeo acessíveis ao avaliador.
+O enunciado exige vídeo de **até 10 minutos**, código publicado e **um PDF com os dois links**; dispensa relatório técnico PDF e slides.
+
+Os documentos estão disponíveis no repositório:
+
+- [PDF de entrega](output/pdf/entrega.pdf): contém os links do repositório e do vídeo de apresentação.
+- [Relatório da análise](output/pdf/relatorio_analise.pdf): documento complementar com método, estatísticas, alertas e limitações da execução registrada na análise `261372f51a2d4627a220e106402cf34d`. Novas execuções não atualizam este PDF automaticamente.
 
 ## Limitações
 
