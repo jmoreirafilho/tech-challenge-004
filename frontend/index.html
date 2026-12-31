@@ -1,0 +1,44 @@
+﻿<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Observa | Circulação em vídeo</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><strong>Observa</strong><span>Tech Challenge · Fase 4 substitutiva</span></header>
+<main>
+<h1>Acompanhe o movimento. Revise os eventos.</h1>
+<p>Envie um vídeo de câmera fixa para acompanhar pessoas e objetos, estimar atividades e encontrar movimentos que merecem atenção.</p>
+<form id="form"><label for="video">Vídeo para análise<input id="video" name="video" type="file" accept=".mp4,.avi,.mov,.mkv" required></label><button id="analisar">Analisar vídeo</button></form>
+<p id="status" role="status" aria-live="polite">Escolha um arquivo de até 500 MB. Cada análise começa com o envio de um vídeo.</p>
+<progress id="progresso" value="0" max="100" hidden aria-label="Progresso da análise"></progress>
+<section id="resultado" hidden>
+<div class="stats" id="stats"></div>
+<p class="note">A quantidade de pessoas é estimada pelo rastreamento. A mesma pessoa pode ser contada novamente após cortes ou oclusões. O pico conta pessoas visíveis ao mesmo tempo.</p>
+<div class="summary-grid">
+<section class="surface"><h2>Atividades e tempos</h2><p class="note">Todos os tipos monitorados aparecem abaixo, mesmo quando o tempo é zero. A soma é por pessoa ou objeto e pode superar a duração do vídeo. O período inicial sem histórico suficiente não entra nos tempos.</p><h3>Pessoas</h3><div id="atividades-pessoas"></div><h3>Objetos</h3><div id="atividades-objetos"></div><p class="note">Objetos são itens rastreados, como cadeiras, bolsas e veículos.</p></section>
+<section class="surface"><h2>Alertas monitorados</h2><p class="note">Cada tipo mostra a regra, a severidade e quantas vezes foi emitido. Zero significa que a regra não disparou.</p><div id="tipos-alertas"></div><h3>Quantidade por severidade</h3><div id="severidades"></div><p class="note">Um alerta do mesmo tipo para a mesma pessoa ou objeto pode se repetir após o intervalo mínimo. Alertas precisam de revisão humana.</p></section>
+</div>
+<h2>Explore a análise</h2>
+<div class="tabs" role="tablist" aria-label="Resultados da análise">
+<button id="tab-video" role="tab" aria-selected="true" aria-controls="painel-video" data-aba="video">Vídeo anotado</button>
+<button id="tab-relatorio" role="tab" aria-selected="false" aria-controls="painel-relatorio" data-aba="relatorio" tabindex="-1">Relatório</button>
+<button id="tab-dados" role="tab" aria-selected="false" aria-controls="painel-dados" data-aba="dados" tabindex="-1">Dados JSON</button>
+<button id="tab-alertas" role="tab" aria-selected="false" aria-controls="painel-alertas" data-aba="alertas" tabindex="-1">Linha do tempo de alertas</button>
+<button id="tab-trajetorias" role="tab" aria-selected="false" aria-controls="painel-trajetorias" data-aba="trajetorias" tabindex="-1">Trajetórias</button>
+</div>
+<section id="painel-video" role="tabpanel" aria-labelledby="tab-video" class="panel">
+<video id="player" controls preload="metadata"></video><p class="note">As caixas mostram o identificador de acompanhamento, a atividade e a velocidade relativa. O vídeo anotado não contém áudio.</p>
+</section>
+<section id="painel-relatorio" role="tabpanel" aria-labelledby="tab-relatorio" class="panel" hidden>
+<h2>Relatório da análise</h2><div id="relatorio-resumo"></div><h3>Padrões observados</h3><ul id="insights"></ul><h3>Como interpretar</h3><p>As atividades são estimadas pelo deslocamento na imagem. Câmera em movimento, pessoas em telas, perspectiva e caixas instáveis podem gerar erros. Os alertas indicam cruzamentos das regras de movimento e não comprovam comportamentos reais.</p><p id="configuracao"></p>
+</section>
+<section id="painel-dados" role="tabpanel" aria-labelledby="tab-dados" class="panel" hidden><h2>Dados completos da análise</h2><pre id="dados-json"></pre></section>
+<section id="painel-alertas" role="tabpanel" aria-labelledby="tab-alertas" class="panel" hidden><h2>Linha do tempo de alertas</h2><p class="note">Clique no tempo para abrir o vídeo no momento do alerta. O acompanhamento identifica uma pessoa ou objeto dentro do vídeo.</p><div class="table-wrap"><table><thead><tr><th>Tempo</th><th>Acompanhamento</th><th>Tipo de alerta</th><th>Severidade</th></tr></thead><tbody id="eventos"></tbody></table></div></section>
+<section id="painel-trajetorias" role="tabpanel" aria-labelledby="tab-trajetorias" class="panel" hidden><h2>Trajetórias observadas</h2><p class="note">Cada linha registra uma pessoa ou objeto em um frame. Coordenadas da caixa em pixels; velocidade relativa em alturas de caixa por segundo.</p><p id="trajetorias-status" role="status"></p><div class="table-wrap"><table><thead><tr><th>Frame</th><th>Tempo (s)</th><th>Acompanhamento</th><th>Classe</th><th>Confiança</th><th>Caixa (x1, y1, x2, y2)</th><th>Atividade</th><th>Velocidade</th></tr></thead><tbody id="trajetorias"></tbody></table></div><div class="pagination"><button id="pagina-anterior" type="button">Página anterior</button><span id="pagina-atual"></span><button id="pagina-proxima" type="button">Próxima página</button></div></section>
+</section>
+<footer>José Airton Moreira Filho · Monitoramento de circulação em vídeo.</footer>
+</main>
+<script src="/static/app.js"></script>
+</body></html>

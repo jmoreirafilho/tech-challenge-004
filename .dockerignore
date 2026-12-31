@@ -1,0 +1,15 @@
+.venv
+venv
+__pycache__
+.git
+dados/videos
+resultados
+*.pdf
+gerar_entrega.py
+relatorios
+tmp
+output
+modelos
+logs
+uploads
+tc4.zip

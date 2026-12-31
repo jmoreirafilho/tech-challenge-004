@@ -1,0 +1,34 @@
+# Ambientes virtuais e caches do Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Dados locais, pesos e arquivos gerados
+/dados/
+/resultados/
+/relatorios/
+/modelos/
+/tmp/
+/output/
+/logs/
+/uploads/
+
+# Utilitários locais de preparação da entrega
+/gerar_entrega.py
+/tc4.zip
+enunciado_pagina2.png
+
+# Configuração local e logs de execução
+.env
+.env.*
+!.env.example
+*.log
+
+# Arquivos do sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
